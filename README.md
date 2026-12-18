@@ -1,5 +1,9 @@
 # CHRONICLE-ASTROLABE
 
+## Play the game
+
+[Play Chronicle Astrolabe](https://yashsivi-jd.github.io/CHRONICLE-ASTROLABE/)# CHRONICLE-ASTROLABE
+
 Commit 3# CHRONICLE-ASTROLABE
 # CHRONICLE-ASTROLABE
 
