@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chronicle Astrolabe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="screen active">
+      <div class="manuscript-frame">
+        <div class="stars" aria-hidden="true"></div>
+        <p class="eyebrow">AN ANCIENT ASTRONOMICAL ADVENTURE</p>
+        <h1>CHRONICLE<br>ASTROLABE</h1>
+        <p class="subtitle">The Secrets Before Dawn</p>
+        <div id="menu-astrolabe" aria-hidden="true"></div>
+        <div class="menu-actions">
+          <button data-action="start">Start Game</button>
+          <button data-action="continue">Continue</button>
+          <button data-action="levels">Level Selection</button>
+          <button data-action="how">How to Play</button>
+          <button data-action="settings">Settings</button>
+          <button data-action="credits">Credits</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="level-select" class="screen">
+      <div class="panel">
+        <h2>Choose a Chronicle</h2>
+        <div id="level-grid"></div>
+        <button class="back" data-action="menu">Main Menu</button>
+      </div>
+    </section>
+
+    <section id="game" class="screen">
+      <header class="hud">
+        <div><small>CHRONICLE ASTROLABE</small><strong id="level-title"></strong></div>
+        <div class="timer-wrap"><span>DAWN IN</span><strong id="timer">00:00</strong></div>
+        <div class="hud-buttons">
+          <button id="pause-btn" aria-label="Pause">Ⅱ</button>
+          <button id="restart-btn" aria-label="Restart">↻</button>
+        </div>
+      </header>
+      <div class="game-layout">
+        <aside class="hazards left-hazards">
+          <div class="meter-card"><span>WATER</span><div class="meter"><i id="water-meter"></i></div><b id="water-label">0%</b></div>
+          <div id="water-warning" class="warning">THE TIDE IS CALM</div>
+          <div class="meter-card"><span>CONTROL ACCESS</span><b id="access-label">ALL CLEAR</b></div>
+        </aside>
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" aria-label="Interactive astrolabe game"></canvas>
+          <div id="tutorial" class="tutorial hidden"></div>
+          <div id="toast" class="toast hidden"></div>
+        </div>
+        <aside class="hazards right-hazards">
+          <div class="meter-card"><span>INK HAZARD</span><div class="meter ink-meter"><i id="ink-meter"></i></div><b id="ink-label">DORMANT</b></div>
+          <div class="meter-card"><span>ALIGNMENTS</span><b id="progress-label">0 / 3</b></div>
+          <div class="meter-card"><span>MISTAKES</span><b id="mistake-label">0 / 3</b></div>
+        </aside>
+      </div>
+      <footer class="controls">
+        <div id="ring-buttons" class="ring-buttons"></div>
+        <div class="action-buttons">
+          <button id="rotate-left" aria-label="Rotate selected ring anticlockwise">↶</button>
+          <button id="rotate-right" aria-label="Rotate selected ring clockwise">↷</button>
+          <button id="confirm" class="confirm">CONFIRM ALIGNMENT</button>
+        </div>
+        <div class="objective"><strong id="objective">Align the selected ring</strong><span>A/D or arrows to rotate · 1–6 select · Enter confirms · P pauses</span></div>
+      </footer>
+    </section>
+
+    <section id="modal" class="screen overlay">
+      <div class="panel modal-panel">
+        <h2 id="modal-title"></h2>
+        <div id="modal-content"></div>
+        <div id="modal-actions" class="modal-actions"></div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
